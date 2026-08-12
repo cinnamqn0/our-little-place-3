@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ just for you ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Quicksand",sans-serif;
+    color:#674b5a;
+    background:
+        radial-gradient(circle at 10% 10%,#ffd8e7,transparent 28%),
+        radial-gradient(circle at 90% 15%,#ffe9c9,transparent 27%),
+        radial-gradient(circle at 50% 100%,#e4dcff,transparent 35%),
+        #fff9fc;
+    overflow-x:hidden;
+    transition:.5s;
+}
+
+body.dark{
+    color:#f9ddeb;
+    background:
+        radial-gradient(circle at 10% 10%,#693d61,transparent 30%),
+        radial-gradient(circle at 90% 90%,#40365e,transparent 35%),
+        #17121b;
+}
+
+button{
+    font-family:inherit;
+}
+
+h1,h2,h3{
+    font-family:"Caveat",cursive;
+}
+
+section{
+    min-height:100vh;
+    padding:90px 6%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+}
+
+.title{
+    font-size:70px;
+    color:#d36d96;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.dark .title{
+    color:#f4a9ca;
+}
+
+.card,
+.glass{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(16px);
+    box-shadow:0 20px 70px rgba(120,60,100,.13);
+}
+
+.dark .card,
+.dark .glass{
+    background:rgba(48,35,52,.82);
+}
+
+/* PASSWORD */
+
+#lock{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:auto;
+    padding:20px;
+    background:
+        radial-gradient(circle at 10% 20%,#ffc7df,transparent 30%),
+        radial-gradient(circle at 90% 15%,#ffe2a9,transparent 28%),
+        radial-gradient(circle at 50% 90%,#dcd2ff,transparent 35%),
+        #fffafd;
+    transition:1s;
+}
+
+#lock.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.lockBox{
+    width:min(520px,94vw);
+    padding:30px;
+    text-align:center;
+    border-radius:42px;
+    background:rgba(255,255,255,.94);
+    box-shadow:0 30px 100px rgba(120,55,95,.25);
+}
+
+.lockTopFlowers{
+    font-size:34px;
+    letter-spacing:3px;
+}
+
+.lockBox h1{
+    color:#d36d96;
+    font-size:68px;
+    line-height:1;
+    margin:12px 0 5px;
+}
+
+.lockSub{
+    opacity:.75;
+}
+
+.passwordDisplay{
+    margin:20px auto 10px;
+    min-height:60px;
+    padding:15px;
+    border-radius:20px;
+    background:#fff2f8;
+    border:2px solid #f2c3d6;
+    letter-spacing:8px;
+    font-weight:700;
+    font-size:21px;
+}
+
+.secretTyping{
+    min-height:36px;
+    font-family:"Caveat",cursive;
+    color:#d36d96;
+    font-size:27px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+
+.key{
+    height:56px;
+    border:0;
+    border-radius:17px;
+    background:#fff;
+    color:#765364;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 7px 20px rgba(130,60,100,.12);
+    transition:.2s;
+}
+
+.key:hover{
+    transform:translateY(-3px);
+    background:#ffe5ef;
+}
+
+.key:active{
+    transform:scale(.92);
+}
+
+.enter{
+    background:linear-gradient(135deg,#ef9dbd,#d36d96);
+    color:white;
+}
+
+#error{
+    min-height:25px;
+    color:#d55b86;
+    margin-top:7px;
+}
+
+/* SCRATCH */
+
+.scratchTitle{
+    margin-top:25px;
+    font-family:"Caveat",cursive;
+    color:#d36d96;
+    font-size:31px;
+}
+
+.scratchWrap{
+    position:relative;
+    width:min(440px,100%);
+    height:220px;
+    margin:15px auto 0;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 15px 45px rgba(120,60,100,.15);
+}
+
+.scratchMessage{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+    background:
+        radial-gradient(circle at 20% 20%,#fff2b9,transparent 25%),
+        radial-gradient(circle at 80% 25%,#ffcce2,transparent 27%),
+        radial-gradient(circle at 50% 90%,#dcd2ff,transparent 35%),
+        white;
+}
+
+.scratchMessage .hiddenFlower{
+    font-size:38px;
+}
+
+.scratchMessage h2{
+    color:#d36d96;
+    font-size:43px;
+}
+
+.scratchMessage p{
+    font-family:"Caveat",cursive;
+    font-size:25px;
+}
+
+#scratchCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    cursor:crosshair;
+    touch-action:none;
+}
+
+.scratchHint{
+    margin-top:10px;
+    font-family:"Caveat",cursive;
+    font-size:24px;
+    color:#b46a87;
+}
+
+/* FLOWERS */
+
+#flowerLayer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.falling{
+    position:absolute;
+    top:-100px;
+    animation:fall linear infinite;
+    filter:drop-shadow(0 3px 4px rgba(90,40,70,.12));
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0);
+        opacity:0;
+    }
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{
+        transform:translateY(115vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+}
+
+.heroFlowers{
+    font-size:54px;
+    letter-spacing:7px;
+}
+
+.hero h1{
+    font-size:clamp(65px,11vw,145px);
+    line-height:.82;
+    color:#d36d96;
+    margin-top:25px;
+}
+
+.hero p{
+    font-family:"Caveat",cursive;
+    font-size:37px;
+    margin-top:30px;
+}
+
+.btn{
+    border:0;
+    border-radius:50px;
+    padding:15px 28px;
+    margin-top:20px;
+    color:white;
+    font-weight:700;
+    background:linear-gradient(135deg,#ef9dbd,#d36d96);
+    box-shadow:0 12px 30px rgba(190,80,130,.22);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+/* LETTER */
+
+.card{
+    width:min(1050px,100%);
+    padding:42px;
+    border-radius:40px;
+}
+
+.letter{
+    font-family:"Caveat",cursive;
+    font-size:25px;
+    line-height:1.43;
+}
+
+.letter p{
+    margin-bottom:13px;
+}
+
+.signature{
+    text-align:center;
+    color:#d36d96;
+    font-size:49px;
+    margin-top:25px;
+}
+
+/* LITTLE THINGS */
+
+.grid{
+    width:min(1100px,100%);
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.little{
+    padding:28px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.little:hover{
+    transform:translateY(-8px) rotate(1deg);
+}
+
+.little h3{
+    color:#d36d96;
+    font-size:31px;
+    margin-bottom:8px;
+}
+
+/* COUNTER */
+
+.counter{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:17px;
+}
+
+.counterBox{
+    min-width:145px;
+    padding:25px;
+    border-radius:28px;
+    text-align:center;
+}
+
+.counterBox strong{
+    display:block;
+    color:#d36d96;
+    font-size:42px;
+}
+
+/* THOUGHTS */
+
+.reasonBox{
+    width:min(720px,100%);
+    min-height:190px;
+    padding:35px;
+    border-radius:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:"Caveat",cursive;
+    font-size:35px;
+    transition:.3s;
+}
+
+/* MAIL */
+
+.inbox{
+    width:min(720px,100%);
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.mail{
+    width:100%;
+    padding:23px;
+    border:0;
+    border-radius:28px;
+    text-align:left;
+    color:inherit;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.mail:hover{
+    transform:translateY(-5px);
+}
+
+.mailIcon{
+    font-size:35px;
+}
+
+.mail b{
+    display:block;
+    color:#d36d96;
+    font-family:"Caveat",cursive;
+    font-size:30px;
+}
+
+/* BOUQUET */
+
+.bouquetBox{
+    width:min(850px,100%);
+    padding:35px;
+    border-radius:40px;
+    text-align:center;
+}
+
+.flowerButtons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:9px;
+    margin-top:20px;
+}
+
+.flowerButtons button{
+    border:0;
+    background:white;
+    border-radius:20px;
+    padding:10px 15px;
+    font-size:29px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.flowerButtons button:hover{
+    transform:scale(1.15) rotate(5deg);
+}
+
+.myBouquet{
+    min-height:145px;
+    margin:25px 0;
+    font-size:51px;
+    line-height:1.35;
+}
+
+/* PHOTOS */
+
+.photoBox{
+    width:min(900px,100%);
+    padding:30px;
+    border-radius:35px;
+    text-align:center;
+}
+
+.photoGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.photo{
+    min-height:190px;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ffe2ed,#e8ddff);
+    overflow:hidden;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    min-height:190px;
+    object-fit:cover;
+}
+
+/* HEART GAME */
+
+.heartGame{
+    width:min(800px,100%);
+    height:330px;
+    position:relative;
+    overflow:hidden;
+    border-radius:35px;
+    background:rgba(255,255,255,.45);
+    margin-top:25px;
+}
+
+.heart{
+    position:absolute;
+    border:0;
+    background:none;
+    font-size:42px;
+    cursor:pointer;
+    animation:heartPulse 1s infinite;
+}
+
+@keyframes heartPulse{
+    50%{
+        transform:scale(1.25);
+    }
+}
+
+.score{
+    margin-top:15px;
+    font-family:"Caveat",cursive;
+    font-size:30px;
+}
+
+/* MEMORY */
+
+.memory{
+    width:min(650px,100%);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.memory button{
+    aspect-ratio:1;
+    border:0;
+    border-radius:19px;
+    background:linear-gradient(135deg,#efa7c4,#ddd1fa);
+    color:white;
+    font-size:31px;
+    cursor:pointer;
+}
+
+.memory button.open,
+.memory button.matched{
+    background:white;
+    color:#d36d96;
+}
+
+/* POPUP */
+
+#popup{
+    position:fixed;
+    inset:0;
+    z-index:90000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(40,20,35,.48);
+    backdrop-filter:blur(9px);
+}
+
+#popup.show{
+    display:flex;
+}
+
+.popupCard{
+    width:min(680px,100%);
+    max-height:85vh;
+    overflow:auto;
+    padding:40px;
+    border-radius:38px;
+    background:#fffafd;
+    text-align:center;
+}
+
+.dark .popupCard{
+    background:#251c29;
+}
+
+.popupCard h2{
+    color:#d36d96;
+    font-size:55px;
+}
+
+.popupCard p{
+    margin-top:18px;
+    font-family:"Caveat",cursive;
+    font-size:29px;
+    line-height:1.45;
+}
+
+/* FINAL */
+
+#final{
+    position:fixed;
+    inset:0;
+    z-index:1000000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at center,#fff,#ffdce9 45%,#dfd4ff);
+    transition:1s;
+    overflow:hidden;
+}
+
+#final.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.finalFlower{
+    position:absolute;
+    top:-100px;
+    animation:finalFall linear infinite;
+}
+
+@keyframes finalFall{
+    from{
+        transform:translateY(-100px) rotate(0);
+        opacity:0;
+    }
+    to{
+        transform:translateY(115vh) rotate(900deg);
+        opacity:1;
+    }
+}
+
+.finalCenter{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:25px;
+}
+
+.finalCenter .bigFlowers{
+    font-size:110px;
+}
+
+.finalCenter h1{
+    font-size:clamp(60px,9vw,105px);
+    color:#d36d96;
+}
+
+.finalCenter p{
+    font-family:"Caveat",cursive;
+    font-size:32px;
+}
+
+/* THEME */
+
+.theme{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:80000;
+    width:55px;
+    height:55px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 10px 30px rgba(80,40,70,.18);
+    cursor:pointer;
+    font-size:22px;
+}
+
+@media(max-width:700px){
+
+    section{
+        padding:70px 17px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .title{
+        font-size:53px;
+    }
+
+    .letter{
+        font-size:21px;
+    }
+
+    .photoGrid{
+        grid-template-columns:1fr;
+    }
+
+    .memory{
+        gap:7px;
+    }
+
+    .scratchWrap{
+        height:200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="flowerLayer"></div>
+
+<!-- PASSWORD -->
+
+<div id="lock">
+
+<div class="lockBox">
+
+<div class="lockTopFlowers">
+🌸 🌷 💐 🌹 🪻 🌼 🌺 🌻 🦋
+</div>
+
+<h1>just for you ♡</h1>
+
+<div class="lockSub">
+there's a little secret waiting inside...
+</div>
+
+<div class="passwordDisplay" id="passwordDisplay">
+• • • • • •
+</div>
+
+<div class="secretTyping" id="secretTyping"></div>
+
+<div class="keypad">
+
+<button class="key" onclick="pressKey('1')">1</button>
+<button class="key" onclick="pressKey('2')">2</button>
+<button class="key" onclick="pressKey('3')">3</button>
+
+<button class="key" onclick="pressKey('4')">4</button>
+<button class="key" onclick="pressKey('5')">5</button>
+<button class="key" onclick="pressKey('6')">6</button>
+
+<button class="key" onclick="pressKey('7')">7</button>
+<button class="key" onclick="pressKey('8')">8</button>
+<button class="key" onclick="pressKey('9')">9</button>
+
+<button class="key" onclick="deleteKey()">⌫</button>
+<button class="key" onclick="pressKey('0')">0</button>
+
+<button class="key enter" onclick="unlock()">
+ENTER ♡
+</button>
+
+</div>
+
+<div id="error"></div>
+
+<div class="scratchTitle">
+♡ one more secret... ♡
+</div>
+
+<div class="scratchWrap">
+
+<div class="scratchMessage">
+
+<div class="hiddenFlower">
+🌸 🦋 🌷
+</div>
+
+<h2>you found me ♡</h2>
+
+<p>
+i knew you'd be curious enough to look.
+</p>
+
+</div>
+
+<canvas id="scratchCanvas"></canvas>
+
+</div>
+
+<div class="scratchHint">
+🖱️ move your mouse over it to reveal the secret
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="heroFlowers">
+🌸 🌷 🌹 🌼 🌻 🌺 🪻 💐 🏵️ 💮 🦋
+</div>
+
+<h1>for my beautiful girl</h1>
+
+<p>a tiny little world made just for you ♡</p>
+
+<button class="btn" onclick="scrollToId('letter')">
+↓ come inside ↓
+</button>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+<h2 class="title">a letter for you ♡</h2>
+
+<div class="card">
+
+<div class="letter">
+
+<p>
+wow, i honestly don't even know where to start because there are so many little things i could say. sometimes i think the hardest part is trying to explain something that feels so much bigger than a few sentences.
+</p>
+
+<p>
+i love how our conversations can start completely normally and somehow end up somewhere completely random. we'll be talking about one thing and suddenly we're discussing something that has absolutely nothing to do with what we started with.
+</p>
+
+<p>
+some of my favorite memories are probably the ones that didn't seem important at the time. random jokes, little messages, conversations that lasted way longer than expected, and those moments where neither of us really wanted to be the first person to leave.
+</p>
+
+<p>
+there are so many tiny things that remind me of you now. songs, pictures, random words, places, even completely stupid things that would probably make no sense to anyone else.
+</p>
+
+<p>
+i like knowing that there are still so many things we haven't experienced yet. more conversations, more jokes, more random memories, more days that we'll probably forget were ordinary until we look back and realize they weren't.
+</p>
+
+<p>
+i don't need everything to be perfect. i think the imperfect little moments are part of what makes something real. people have weird days, misunderstandings happen, sometimes we overthink things, and sometimes we don't know exactly what to say.
+</p>
+
+<p>
+what matters to me is that we keep trying to understand each other and keep making space for each other to just be ourselves.
+</p>
+
+<p>
+i'm grateful for every little moment that somehow became part of this. the funny ones, the serious ones, the completely random ones, and even the quiet ones.
+</p>
+
+<p>
+and honestly, i hope there are so many more of those little moments waiting for us.
+</p>
+
+<div class="signature">
+♡ always you ♡
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LITTLE THINGS -->
+
+<section>
+
+<h2 class="title">little things ♡</h2>
+
+<div class="grid">
+
+<div class="little" onclick="showPopup('🌷 your laugh','there is something about a genuine laugh that can instantly make everything feel lighter.')">
+<h3>🌷 your laugh</h3>
+<p>one tiny thing that can completely change the mood.</p>
+</div>
+
+<div class="little" onclick="showPopup('🌸 random conversations','the conversations that make absolutely no sense somehow become the funniest ones.')">
+<h3>🌸 random conversations</h3>
+<p>how do we even get from one topic to another?</p>
+</div>
+
+<div class="little" onclick="showPopup('🦋 tiny details','sometimes the smallest things are the things i remember most.')">
+<h3>🦋 tiny details</h3>
+<p>things you probably don't even realize i notice.</p>
+</div>
+
+<div class="little" onclick="showPopup('🌼 ordinary days','not every memory needs to be a huge event. ordinary days can become favorites too.')">
+<h3>🌼 ordinary days</h3>
+<p>sometimes boring is actually perfect.</p>
+</div>
+
+<div class="little" onclick="showPopup('💌 your messages','there is something funny about seeing a notification and immediately wanting to open it.')">
+<h3>💌 your messages</h3>
+<p>even the completely random ones.</p>
+</div>
+
+<div class="little" onclick="showPopup('🌺 just you','you don't have to do anything special. being yourself is already enough.')">
+<h3>🌺 just you</h3>
+<p>no explanation necessary.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- COUNTER -->
+
+<section>
+
+<h2 class="title">a little timer ♡</h2>
+
+<p style="margin-bottom:30px">
+time since our story started
+</p>
+
+<div class="counter">
+
+<div class="counterBox glass">
+<strong id="days">0</strong>
+days
+</div>
+
+<div class="counterBox glass">
+<strong id="hours">0</strong>
+hours
+</div>
+
+<div class="counterBox glass">
+<strong id="minutes">0</strong>
+minutes
+</div>
+
+<div class="counterBox glass">
+<strong id="seconds">0</strong>
+seconds
+</div>
+
+</div>
+
+</section>
+
+<!-- THOUGHTS -->
+
+<section>
+
+<h2 class="title">little thoughts 💭</h2>
+
+<div class="reasonBox glass" id="thought">
+press the button ♡
+</div>
+
+<button class="btn" onclick="randomThought()">
+another one
+</button>
+
+</section>
+
+<!-- MAIL -->
+
+<section>
+
+<h2 class="title">little inbox 💌</h2>
+
+<div class="inbox">
+
+<button class="mail glass" onclick="openMail(0)">
+<span class="mailIcon">💌</span>
+<b>open when you're smiling</b>
+small message inside ♡
+</button>
+
+<button class="mail glass" onclick="openMail(1)">
+<span class="mailIcon">🌷</span>
+<b>open this random one</b>
+i don't even know why i wrote this
+</button>
+
+<button class="mail glass" onclick="openMail(2)">
+<span class="mailIcon">🦋</span>
+<b>one more thing</b>
+you might want to read this
+</button>
+
+<button class="mail glass" onclick="openMail(3)">
+<span class="mailIcon">🌸</span>
+<b>last little letter</b>
+okay maybe not actually last
+</button>
+
+</div>
+
+</section>
+
+<!-- BOUQUET -->
+
+<section>
+
+<h2 class="title">make a bouquet 💐</h2>
+
+<div class="bouquetBox glass">
+
+<p>
+click as many flowers as you want ♡
+</p>
+
+<div class="flowerButtons">
+
+<button onclick="addFlower('🌹')">🌹</button>
+<button onclick="addFlower('🌷')">🌷</button>
+<button onclick="addFlower('🌸')">🌸</button>
+<button onclick="addFlower('🌼')">🌼</button>
+<button onclick="addFlower('🌺')">🌺</button>
+<button onclick="addFlower('🪻')">🪻</button>
+<button onclick="addFlower('🌻')">🌻</button>
+<button onclick="addFlower('🏵️')">🏵️</button>
+<button onclick="addFlower('💮')">💮</button>
+<button onclick="addFlower('🪷')">🪷</button>
+<button onclick="addFlower('🌿')">🌿</button>
+<button onclick="addFlower('🦋')">🦋</button>
+
+</div>
+
+<div class="myBouquet" id="bouquet">
+🌿 your bouquet is waiting 🌿
+</div>
+
+<button class="btn" onclick="clearBouquet()">
+start again
+</button>
+
+</div>
+
+</section>
+
+<!-- PHOTOS -->
+
+<section>
+
+<h2 class="title">our little gallery 📸</h2>
+
+<div class="photoBox glass">
+
+<p>
+add your favorite pictures here ♡
+</p>
+
+<div class="photoGrid">
+
+<div class="photo">
+<img src="photos/foto1.png" alt="memory">
+</div>
+
+<div class="photo">
+<img src="photos/foto2.png" alt="memory">
+</div>
+
+<div class="photo">
+<img src="photos/foto3.png" alt="memory">
+</div>
+
+<div class="photo">
+<img src="photos/foto4.png" alt="memory">
+</div>
+
+<div class="photo">
+<img src="photos/foto5.png" alt="memory">
+</div>
+
+<div class="photo">
+<img src="photos/foto6.png" alt="memory">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HEART GAME -->
+
+<section>
+
+<h2 class="title">catch the hearts 💗</h2>
+
+<p>click as many as you can!</p>
+
+<div class="heartGame glass" id="heartGame"></div>
+
+<div class="score">
+score: <span id="score">0</span>
+</div>
+
+<button class="btn" onclick="startHeartGame()">
+start game ♡
+</button>
+
+</section>
+
+<!-- MEMORY -->
+
+<section>
+
+<h2 class="title">memory game 🧩</h2>
+
+<p style="margin-bottom:25px">
+find all the matching flowers ♡
+</p>
+
+<div class="memory" id="memory"></div>
+
+<p class="score">
+matches: <span id="matches">0</span> / 8
+</p>
+
+<button class="btn" onclick="createMemory()">
+restart game
+</button>
+
+</section>
+
+<!-- SONG -->
+
+<section>
+
+<h2 class="title">♡ our song ♡</h2>
+
+<div class="card" style="text-align:center">
+
+<div style="font-size:65px">
+🎧 🌸 🎶
+</div>
+
+<p style="font-family:Caveat;font-size:35px;margin-top:10px">
+a little song for this little place
+</p>
+
+<p style="opacity:.7;margin-top:8px">
+Secret Admirer — Café Canela
+</p>
+
+<button class="btn" onclick="openSong()">
+♡ our song ♡
+</button>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section>
+
+<h2 class="title">
+okay... one last thing
+</h2>
+
+<p style="font-family:Caveat;font-size:36px;text-align:center">
+you really thought i was finished? ♡
+</p>
+
+<button class="btn" onclick="finalSurprise()">
+🎁 open the surprise
+</button>
+
+</section>
+
+<!-- POPUP -->
+
+<div id="popup">
+
+<div class="popupCard">
+
+<div style="font-size:55px">
+🌸
+</div>
+
+<h2 id="popupTitle"></h2>
+
+<p id="popupText"></p>
+
+<button class="btn" onclick="closePopup()">
+close ♡
+</button>
+
+</div>
+
+</div>
+
+<!-- FINAL SCREEN -->
+
+<div id="final">
+
+<div id="finalRain"></div>
+
+<div class="finalCenter">
+
+<div class="bigFlowers">
+💐
+</div>
+
+<h1>
+you found everything ♡
+</h1>
+
+<p>
+but somehow my favorite part is still you.
+</p>
+
+<button class="btn" onclick="closeFinal()">
+keep this little memory ♡
+</button>
+
+</div>
+
+</div>
+
+<button class="theme" onclick="toggleTheme()">🌙</button>
+
+<script>
+
+/* PASSWORD */
+
+const PASSWORD="031025";
+let typed="";
+
+const typingMessages=[
+    "",
+    "♡",
+    "♡ you",
+    "♡ you found",
+    "♡ you found my",
+    "♡ you found my little",
+    "♡ you found my little secret ♡"
+];
+
+function updateDisplay(){
+
+    let output="";
+
+    for(let i=0;i<6;i++){
+        output += i<typed.length ? "● " : "• ";
+    }
+
+    document.getElementById("passwordDisplay").textContent=output;
+
+    document.getElementById("secretTyping").textContent=
+        typingMessages[typed.length];
+}
+
+function pressKey(n){
+
+    if(typed.length<6){
+        typed+=n;
+        updateDisplay();
+        document.getElementById("error").textContent="";
+    }
+}
+
+function deleteKey(){
+
+    if(typed.length){
+        typed=typed.slice(0,-1);
+        updateDisplay();
+        document.getElementById("error").textContent="";
+    }
+}
+
+function unlock(){
+
+    if(typed===PASSWORD){
+
+        document.getElementById("secretTyping").textContent=
+            "♡ welcome to our little world ♡";
+
+        document.getElementById("lock").classList.add("hide");
+
+        setTimeout(()=>{
+            document.getElementById("lock").remove();
+        },1000);
+
+    }else{
+
+        document.getElementById("error").textContent=
+            "hmm... that's not it ♡";
+
+        typed="";
+        updateDisplay();
+    }
+}
+
+document.addEventListener("keydown",e=>{
+
+    if(e.key>="0" && e.key<="9"){
+        pressKey(e.key);
+    }
+
+    if(e.key==="Backspace"){
+        deleteKey();
+    }
+
+    if(e.key==="Enter"){
+        unlock();
+    }
+
+});
+
+updateDisplay();
+
+/* SCRATCH CARD */
+
+const canvas=document.getElementById("scratchCanvas");
+const ctx=canvas.getContext("2d");
+
+function resizeScratch(){
+
+    const rect=canvas.getBoundingClientRect();
+    const ratio=window.devicePixelRatio||1;
+
+    canvas.width=rect.width*ratio;
+    canvas.height=rect.height*ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+    drawScratch();
+}
+
+function drawScratch(){
+
+    const rect=canvas.getBoundingClientRect();
+
+    const gradient=ctx.createLinearGradient(
+        0,0,rect.width,rect.height
+    );
+
+    gradient.addColorStop(0,"#f4a8c5");
+    gradient.addColorStop(.25,"#d7a8e8");
+    gradient.addColorStop(.5,"#f6c99b");
+    gradient.addColorStop(.75,"#a9d8d1");
+    gradient.addColorStop(1,"#e5a7c8");
+
+    ctx.globalCompositeOperation="source-over";
+    ctx.fillStyle=gradient;
+    ctx.fillRect(0,0,rect.width,rect.height);
+
+    ctx.fillStyle="rgba(255,255,255,.3)";
+    ctx.font="700 27px Quicksand";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+        "♡ scratch me ♡",
+        rect.width/2,
+        rect.height/2
+    );
+}
+
+let scratching=false;
+let scratchedPoints=0;
+
+function scratch(e){
+
+    if(!scratching)return;
+
+    const rect=canvas.getBoundingClientRect();
+
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+
+    ctx.globalCompositeOperation="destination-out";
+
+    ctx.beginPath();
+    ctx.arc(x,y,25,0,Math.PI*2);
+    ctx.fill();
+
+    scratchedPoints++;
+
+    if(scratchedPoints>150){
+
+        document.querySelector(".scratchHint").textContent=
+            "♡ you found the secret ♡";
+    }
+}
+
+canvas.addEventListener("pointerdown",e=>{
+    scratching=true;
+    scratch(e);
+});
+
+canvas.addEventListener("pointermove",scratch);
+
+canvas.addEventListener("pointerup",()=>{
+    scratching=false;
+});
+
+canvas.addEventListener("pointerleave",()=>{
+    scratching=false;
+});
+
+window.addEventListener("resize",resizeScratch);
+
+setTimeout(resizeScratch,100);
+
+/* FLOWER RAIN */
+
+const flowers=[
+    "🌸","🌷","🌹","🌼","🌻",
+    "🌺","🪻","💐","🏵️","💮",
+    "🪷","🌿","🦋","✨"
+];
+
+for(let i=0;i<190;i++){
+
+    const f=document.createElement("span");
+
+    f.className="falling";
+
+    f.textContent=
+        flowers[Math.floor(Math.random()*flowers.length)];
+
+    f.style.left=Math.random()*100+"%";
+
+    f.style.fontSize=
+        (14+Math.random()*35)+"px";
+
+    f.style.animationDuration=
+        (8+Math.random()*15)+"s";
+
+    f.style.animationDelay=
+        (-Math.random()*20)+"s";
+
+    document.getElementById("flowerLayer").appendChild(f);
+}
+
+/* SCROLL */
+
+function scrollToId(id){
+
+    document.getElementById(id)
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+}
+
+/* POPUPS */
+
+function showPopup(title,text){
+
+    document.getElementById("popupTitle").textContent=title;
+    document.getElementById("popupText").textContent=text;
+
+    document.getElementById("popup").classList.add("show");
+}
+
+function closePopup(){
+
+    document.getElementById("popup").classList.remove("show");
+}
+
+/* COUNTER */
+
+/* SADECE BURASI DEĞİŞTİRİLDİ:
+   başlangıç = 3 Ekim 2025, 07:20
+*/
+
+const START_DATE="2025-10-03T07:20:00";
+
+function updateCounter(){
+
+    const start =
+        new Date(START_DATE).getTime();
+
+    const diff=
+        Math.max(0,Date.now()-start);
+
+    const total=
+        Math.floor(diff/1000);
+
+    const days=
+        Math.floor(total/86400);
+
+    const hours=
+        Math.floor((total%86400)/3600);
+
+    const minutes=
+        Math.floor((total%3600)/60);
+
+    const seconds=
+        total%60;
+
+    document.getElementById("days").textContent=days;
+
+    document.getElementById("hours").textContent=hours;
+
+    document.getElementById("minutes").textContent=minutes;
+
+    document.getElementById("seconds").textContent=seconds;
+}
+
+updateCounter();
+
+setInterval(updateCounter,1000);
+
+/* THOUGHTS */
+
+const thoughts=[
+
+"i hope you know how many tiny things can randomly remind me of you.",
+
+"somehow the conversations that make absolutely no sense are usually my favorites.",
+
+"one day we should spend an entire afternoon doing absolutely nothing productive.",
+
+"i wonder how many random memories we haven't made yet.",
+
+"there are songs i hear now that immediately make me think of you.",
+
+"i wonder how long we'd spend trying to decide what food to order.",
+
+"i like the idea of ordinary days becoming special just because we're together.",
+
+"there are probably hundreds of tiny things about you i haven't noticed yet.",
+
+"imagine trying to take one normal picture and somehow ending up with fifty terrible ones.",
+
+"i hope we always have conversations where we completely forget what we were talking about."
+
+];
+
+function randomThought(){
+
+    const box=document.getElementById("thought");
+
+    box.style.transform="scale(.96)";
+
+    setTimeout(()=>{
+
+        box.textContent=
+            thoughts[Math.floor(Math.random()*thoughts.length)];
+
+        box.style.transform="scale(1)";
+
+    },150);
+}
+
+/* MAIL */
+
+const mails=[
+
+[
+"💌 open when you're smiling",
+"if you're already smiling while reading this, then good. that's exactly what i wanted. i hope something tiny made your day better today."
+],
+
+[
+"🌷 completely random thought",
+"i wonder how many conversations we've had where neither of us remembers how they started. somehow those always become the funniest ones."
+],
+
+[
+"🦋 one more thing",
+"you know those moments where you're doing something completely normal and suddenly remember something someone said hours ago? i have those sometimes."
+],
+
+[
+"🌸 last little letter",
+"if i could save tiny moments like pictures, i'd probably have way too many. random laughs, random messages and little things that didn't seem important at the time."
+]
+
+];
+
+function openMail(i){
+
+    showPopup(
+        mails[i][0],
+        mails[i][1]
+    );
+}
+
+/* BOUQUET */
+
+let bouquet=[];
+
+function addFlower(f){
+
+    bouquet.push(f);
+
+    document.getElementById("bouquet")
+        .textContent=bouquet.join(" ");
+}
+
+function clearBouquet(){
+
+    bouquet=[];
+
+    document.getElementById("bouquet")
+        .textContent=
+        "🌿 your bouquet is waiting 🌿";
+}
+
+/* PHOTOS */
+
+function loadPhoto(input){
+
+    if(!input.files?.[0])return;
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+
+        input.parentElement.innerHTML=
+            `<img src="${e.target.result}" alt="memory">`;
+    };
+
+    reader.readAsDataURL(input.files[0]);
+}
+
+/* HEART GAME */
+
+let score=0;
+let heartTimer;
+
+function startHeartGame(){
+
+    clearInterval(heartTimer);
+
+    score=0;
+
+    document.getElementById("score").textContent=score;
+
+    const area=document.getElementById("heartGame");
+
+    area.innerHTML="";
+
+    heartTimer=setInterval(()=>{
+
+        const heart=document.createElement("button");
+
+        heart.className="heart";
+
+        heart.textContent=[
+            "💗","💖","💕","💓","💘"
+        ][Math.floor(Math.random()*5)];
+
+        heart.style.left=Math.random()*88+"%";
+        heart.style.top=Math.random()*78+"%";
+
+        heart.onclick=()=>{
+
+            score++;
+
+            document.getElementById("score")
+                .textContent=score;
+
+            heart.remove();
+        };
+
+        area.appendChild(heart);
+
+        setTimeout(()=>{
+
+            if(heart.parentElement)
+                heart.remove();
+
+        },1300);
+
+    },500);
+}
+
+/* MEMORY GAME */
+
+const memorySymbols=[
+    "🌸","🌷","🌹","🌼",
+    "🌻","🌺","🪻","🦋"
+];
+
+let firstCard=null;
+let secondCard=null;
+let memoryLocked=false;
+let matches=0;
+
+function createMemory(){
+
+    const area=document.getElementById("memory");
+
+    area.innerHTML="";
+
+    firstCard=null;
+    secondCard=null;
+    memoryLocked=false;
+    matches=0;
+
+    document.getElementById("matches").textContent=0;
+
+    const cards=[
+        ...memorySymbols,
+        ...memorySymbols
+    ];
+
+    cards.sort(()=>Math.random()-.5);
+
+    cards.forEach(symbol=>{
+
+        const card=document.createElement("button");
+
+        card.textContent="♡";
+        card.dataset.symbol=symbol;
+
+        card.onclick=()=>{
+
+            if(
+                memoryLocked ||
+                card.classList.contains("matched") ||
+                card===firstCard
+            )return;
+
+            card.textContent=symbol;
+            card.classList.add("open");
+
+            if(!firstCard){
+
+                firstCard=card;
+                return;
+            }
+
+            secondCard=card;
+
+            if(
+                firstCard.dataset.symbol===
+                secondCard.dataset.symbol
+            ){
+
+                firstCard.classList.add("matched");
+                secondCard.classList.add("matched");
+
+                matches++;
+
+                document.getElementById("matches")
+                    .textContent=matches;
+
+                firstCard=null;
+                secondCard=null;
+
+            }else{
+
+                memoryLocked=true;
+
+                setTimeout(()=>{
+
+                    firstCard.textContent="♡";
+                    secondCard.textContent="♡";
+
+                    firstCard.classList.remove("open");
+                    secondCard.classList.remove("open");
+
+                    firstCard=null;
+                    secondCard=null;
+
+                    memoryLocked=false;
+
+                },700);
+            }
+        };
+
+        area.appendChild(card);
+    });
+}
+
+createMemory();
+
+/* SPOTIFY */
+
+function openSong(){
+
+    window.open(
+        "https://open.spotify.com/search/Secret%20Admirer%20Cafe%20Canela",
+        "_blank"
+    );
+}
+
+/* DARK MODE */
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+}
+
+/* MOUSE SPARKLES */
+
+document.addEventListener("mousemove",e=>{
+
+    if(Math.random()>.76)return;
+
+    const s=document.createElement("span");
+
+    s.textContent=[
+        "✦","✧","♡","·"
+    ][Math.floor(Math.random()*4)];
+
+    s.style.position="fixed";
+    s.style.left=e.clientX+"px";
+    s.style.top=e.clientY+"px";
+    s.style.pointerEvents="none";
+    s.style.zIndex="99999";
+    s.style.color=[
+        "#e98daf",
+        "#d7a4e8",
+        "#f0b6c9"
+    ][Math.floor(Math.random()*3)];
+
+    document.body.appendChild(s);
+
+    s.animate(
+        [
+            {
+                transform:"translate(0,0) scale(1)",
+                opacity:1
+            },
+            {
+                transform:"translate(25px,-35px) scale(0)",
+                opacity:0
+            }
+        ],
+        {
+            duration:700,
+            easing:"ease-out"
+        }
+    );
+
+    setTimeout(()=>s.remove(),700);
+});
+
+/* FINAL SURPRISE */
+
+function finalSurprise(){
+
+    const final=document.getElementById("final");
+    const rain=document.getElementById("finalRain");
+
+    rain.innerHTML="";
+
+    const things=[
+        "🌸","🌷","🌹","🌼","🌻",
+        "🌺","🪻","💐","🏵️","💮",
+        "🪷","🌿","🦋","✨",
+        "💗","♡","🌱","🌼"
+    ];
+
+    for(let i=0;i<350;i++){
+
+        const f=document.createElement("span");
+
+        f.className="finalFlower";
+
+        f.textContent=
+            things[Math.floor(Math.random()*things.length)];
+
+        f.style.left=Math.random()*100+"%";
+
+        f.style.fontSize=
+            (15+Math.random()*43)+"px";
+
+        f.style.animationDuration=
+            (3+Math.random()*6)+"s";
+
+        f.style.animationDelay=
+            Math.random()*3+"s";
+
+        rain.appendChild(f);
+    }
+
+    final.classList.add("show");
+}
+
+function closeFinal(){
+
+    document.getElementById("final")
+        .classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
